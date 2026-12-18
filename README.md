@@ -17,4 +17,4 @@ and it never lies... never
 - deployed using vercel
 - built using node
 
-#### {Channel Join Link}(https://hackclub.enterprise.slack.com/archives/C0CTMPCKY2F)
+#### (Channel Join Link){https://hackclub.enterprise.slack.com/archives/C0CTMPCKY2F}
