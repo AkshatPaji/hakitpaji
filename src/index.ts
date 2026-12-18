@@ -15,6 +15,12 @@ const app = new App({
     deferInitialization: true,
 });
 
+function getThreadOptions(message: any) {
+    return message.thread_ts
+        ? { thread_ts: message.thread_ts }
+        : {};
+}
+
     app.event('member_joined_channel', async ({ event, say }) => {
         await say(`<@${event.user}> made a peak decision :hii:!`);
     });
@@ -31,18 +37,18 @@ const app = new App({
             message.subtype === 'thread_broadcast'
         ) {
             if ('user' in message && message.user === PAJI_USER_ID) {
-                await say(`You are my paji! :tbh_loveblush:`);
+                await say({text: `You are my paji! :tbh_loveblush:`, ...getThreadOptions(message)});
             } else {
-                await say(`My Paji is best! :blobby-heart::hehepepe:`);
+                await say({text: `My Paji is best! :blobby-heart::hehepepe:`, ...getThreadOptions(message)});
             }
         }
     });
 
     app.event('app_mention', async ({ event, say }) => {
         if ('user' in event && event.user === PAJI_USER_ID) {
-            await say(`hi cutie paji :smirky:!`);
+            await say({text: `hi cutie paji :smirky:!`, ...getThreadOptions(event)});
         } else {
-            await say(`Talk to paji, not me :doge-gun:`);
+            await say({text: `Talk to paji, not me :doge-gun:`, ...getThreadOptions(event)});
         }
     })
 
@@ -54,19 +60,29 @@ const app = new App({
             message.subtype === 'thread_broadcast'
         ) {
             if ('user' in message && message.user === PAJI_USER_ID) {
-                await say(`you are so jolly arent you :woooo:`);
+                await say({text: `you are so jolly arent you :woooo:`, ...getThreadOptions(message)});
             } else {
-                await say(`LETS MAKE PAJI JOLLY :neocat_hug_haj_heart:`);
+                await say({text: `LETS MAKE PAJI JOLLY :neocat_hug_haj_heart:`, ...getThreadOptions(message)});
             }
         }
     });  
 
-    app.message(/happy/i, async ({ message, client }) => {
+    app.message(/\bhappy\b/i, async ({ message, client }) => {
         if ('channel' in message && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
                 timestamp: message.ts,
                 name: 'jolly',
+            });
+        }
+    });
+
+    app.message(/\byay\b/i, async ({ message, client }) => {
+        if ('channel' in message && 'ts' in message) {
+            await client.reactions.add({
+                channel: message.channel,
+                timestamp: message.ts,
+                name: 'yay2',
             });
         }
     });
@@ -83,9 +99,9 @@ const app = new App({
                 const isAllCaps = text.length > 0 && /[A-Z]/.test(text) && text === text.toUpperCase();
 
                 if (isAllCaps && 'user' in message && message.user === PAJI_USER_ID) {
-                    await say(`u can shout master! :blobby-heart:`);
+                    await say({text: `u can shout master! :blobby-heart:`, ...getThreadOptions(message)});
                 } else if (isAllCaps) {
-                    await say(`STOP SHOUTING :angerydog:`);
+                    await say({text: `STOP SHOUTING :angerydog:`, ...getThreadOptions(message)});
                 }
             }
         }
