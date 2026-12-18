@@ -1,19 +1,15 @@
 import { App } from "@slack/bolt"
 import { config } from "dotenv";
-import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
 
 const PAJI_USER_ID = "U0A1P150L3V";
 const ALLOWED_CHANNEL_ID = "C0CTMPCKY2F";
 
-const receiver = new VercelReceiver();
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
-    signingSecret: process.env.SLACK_SIGNING_SECRET!,
-    receiver,
-    deferInitialization: true,
+    signingSecret: process.env.SLACK_SIGNING_SECRET!
 });
 
 function getThreadOptions(message: any) {
@@ -109,4 +105,4 @@ function getThreadOptions(message: any) {
         }
     });
 
-    export default { fetch: receiver.fetch };
+    app.start()
