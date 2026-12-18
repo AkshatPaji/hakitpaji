@@ -61,19 +61,12 @@ const app = new App({
         }
     });  
 
-    app.message(/happy/i, async ({ message, client }) => {
-        if (
-            (message.subtype === undefined ||
-                message.subtype === 'bot_message' ||
-                message.subtype === 'message_changed' ||
-                message.subtype === 'thread_broadcast') &&
-            'channel' in message &&
-            'ts' in message
-        ) {
+    app.message(/\bhappy\b/i, async ({ message, client }) => {
+        if ('channel' in message && 'ts' in message) {
             await client.reactions.add({
-                name: 'jolly',
-                timestamp: message.ts,
                 channel: message.channel,
+                timestamp: message.ts,
+                name: 'jolly',
             });
         }
     });
