@@ -67,7 +67,7 @@ function getThreadOptions(message: any) {
         }
     });  
 
-    app.message(/\bhappy\b/i, async ({ message, client }) => {
+    app.message(/happy/i, async ({ message, client }) => {
         if ('channel' in message && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
@@ -77,7 +77,7 @@ function getThreadOptions(message: any) {
         }
     });
 
-    app.message(/\byay\b/i, async ({ message, client }) => {
+    app.message(/yay/i, async ({ message, client }) => {
         if ('channel' in message && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
