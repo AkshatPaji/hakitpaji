@@ -46,7 +46,7 @@ const app = new App({
         }
     })
 
-    app.message(/jooly/i, async ({ message, client }) => {
+    app.message(/jolly/i, async ({ message, client }) => {
         if ('channel' in message && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
