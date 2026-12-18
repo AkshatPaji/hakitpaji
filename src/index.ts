@@ -105,4 +105,7 @@ function getThreadOptions(message: any) {
         }
     });
 
-    app.start()
+    (async () => {
+        await app.start(process.env.PORT || 3000);
+        console.log('⚡️ Bolt app is running!');
+    })();
