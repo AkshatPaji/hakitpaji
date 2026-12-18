@@ -73,7 +73,7 @@ const app = new App({
                 const isAllCaps = text.length > 0 && /[A-Z]/.test(text) && text === text.toUpperCase();
 
                 if (isAllCaps && 'user' in message && message.user === PAJI_USER_ID) {
-                    await say(`u can should master! :blobby-heart:`);
+                    await say(`u can shout master! :blobby-heart:`);
                 } else if (isAllCaps) {
                     await say(`STOP SHOUTING :angerydog:`);
                 }
