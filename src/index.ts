@@ -48,7 +48,7 @@ function getThreadOptions(message: any) {
         if ('user' in event && event.user === PAJI_USER_ID) {
             await say({text: `hi cutie paji :smirky:!`, ...getThreadOptions(event)});
         } else {
-            await say({text: `Talk to paji, not me :doge-gun:`, ...getThreadOptions(event)});
+            await say({text: `Talk to <@${PAJI_USER_ID}>, not me :doge-gun:`, ...getThreadOptions(event)});
         }
     })
 
