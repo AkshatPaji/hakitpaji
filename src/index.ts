@@ -28,12 +28,20 @@ const app = new App({
             message.subtype === 'message_changed' ||
             message.subtype === 'thread_broadcast'
         ) {
-            await say(`My Paji is best!`);
+            if ('user' in message && message.user === 'U0A1P150L3V') {
+                await say(`You are my paji! :tbh_loveblush:`);
+            } else {
+                await say(`My Paji is best! :blobby-heart:`);
+            }
         }
     });
 
     app.event('app_mention', async ({ event, say }) => {
-        await say(`Talk to paji, not me!`);
+        if ('user' in event && event.user === 'U0A1P150L3V') {
+            await say(`you are so jolly arent you :woooo:`);
+        } else {
+            await say(`Talk to paji, not me! :doge-gun:`);
+        }
     })
 
     export default { fetch: receiver.fetch };
