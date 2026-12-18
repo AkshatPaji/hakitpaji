@@ -20,7 +20,7 @@ const app = new App({
     });
 
     app.event('member_left_channel', async ({ event, say }) => {
-        await say(`<@${event.user}> made me cry... he left :cryign:!`);
+        await say(`<@${event.user}> made me cry... they left :cryign:!`);
     });
 
     app.message(/paji/i, async ({ message, say }) => {
