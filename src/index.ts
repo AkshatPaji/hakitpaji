@@ -23,7 +23,7 @@ const app = new App({
         await say(`<@${event.user}> made me cry... he left :cryign:!`);
     });
 
-    app.message(/jolly/i, async ({ message, say }) => {
+    app.message(/paji/i, async ({ message, say }) => {
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
