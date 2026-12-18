@@ -42,7 +42,7 @@ const app = new App({
         if ('user' in event && event.user === PAJI_USER_ID) {
             await say(`you are so jolly arent you :woooo:`);
         } else {
-            await say(`Talk to paji, not me! :doge-gun:`);
+            await say(`Talk to paji, not me && Make him JOLLY :jolly:! :doge-gun:`);
         }
     })
 
