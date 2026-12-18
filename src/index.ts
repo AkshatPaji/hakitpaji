@@ -70,12 +70,12 @@ const app = new App({
         ) {
             if ('text' in message && typeof message.text === 'string') {
                 const text = message.text.trim();
-                const isAllCaps = /[A-Z]/.test(text) && !/[a-z]/.test(text);
+                const isAllCaps = text.length > 0 && /[A-Z]/.test(text) && text === text.toUpperCase();
 
                 if (isAllCaps && 'user' in message && message.user === PAJI_USER_ID) {
-                    await say(`u can should master! :blobby-heart:`);
-                } else if (isAllCaps) {
                     await say(`STOP SHOUTING :angerydog:`);
+                } else if (isAllCaps) {
+                    await say(`u can should master! :blobby-heart:`);
                 }
             }
         }
