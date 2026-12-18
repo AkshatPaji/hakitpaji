@@ -51,7 +51,7 @@ const app = new App({
             await client.reactions.add({
                 channel: message.channel,
                 timestamp: message.ts,
-                name: 'jolly',
+                name: ':jolly:',
             });
         }
     });
