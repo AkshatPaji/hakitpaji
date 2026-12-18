@@ -18,4 +18,4 @@ and it never lies... never
 - built using node
 
 ### Links
-(Channel Join Link){https://hackclub.enterprise.slack.com/archives/C0CTMPCKY2F}
+{Channel Join Link}(https://hackclub.enterprise.slack.com/archives/C0CTMPCKY2F)
