@@ -5,6 +5,7 @@ import { VercelReceiver } from "@vercel/slack-bolt";
 config();
 
 const PAJI_USER_ID = "U0A1P150L3V";
+const ALLOWED_CHANNEL_ID = "C0CTMPCKY2F";
 
 const receiver = new VercelReceiver();
 
@@ -22,14 +23,18 @@ function getThreadOptions(message: any) {
 }
 
     app.event('member_joined_channel', async ({ event, say }) => {
+
+        if (event.channel !== ALLOWED_CHANNEL_ID) return;
         await say(`<@${event.user}> made a peak decision :hii:!`);
     });
 
     app.event('member_left_channel', async ({ event, say }) => {
+        if (event.channel !== ALLOWED_CHANNEL_ID) return;
         await say(`<@${event.user}> made me cry... they left :cryign:!`);
     });
 
     app.message(/paji/i, async ({ message, say }) => {
+        if (!('channel' in message) || message.channel !== ALLOWED_CHANNEL_ID) return;
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
@@ -45,6 +50,7 @@ function getThreadOptions(message: any) {
     });
 
     app.event('app_mention', async ({ event, say }) => {
+        if (event.channel !== ALLOWED_CHANNEL_ID) return;
         if ('user' in event && event.user === PAJI_USER_ID) {
             await say({text: `hi cutie paji :smirky:!`, ...getThreadOptions(event)});
         } else {
@@ -53,6 +59,7 @@ function getThreadOptions(message: any) {
     })
 
     app.message(/jolly/i, async ({ message, say }) => {
+        if (!('channel' in message) || message.channel !== ALLOWED_CHANNEL_ID) return;
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
@@ -68,7 +75,7 @@ function getThreadOptions(message: any) {
     });  
 
     app.message(/happy/i, async ({ message, client }) => {
-        if ('channel' in message && 'ts' in message) {
+        if ('channel' in message && message.channel === ALLOWED_CHANNEL_ID && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
                 timestamp: message.ts,
@@ -78,7 +85,7 @@ function getThreadOptions(message: any) {
     });
 
     app.message(/yay/i, async ({ message, client }) => {
-        if ('channel' in message && 'ts' in message) {
+        if ('channel' in message && message.channel === ALLOWED_CHANNEL_ID && 'ts' in message) {
             await client.reactions.add({
                 channel: message.channel,
                 timestamp: message.ts,
@@ -88,12 +95,7 @@ function getThreadOptions(message: any) {
     });
     
     app.message('', async ({ message, say }) => {
-        if (
-            message.subtype === undefined ||
-            message.subtype === 'bot_message' ||
-            message.subtype === 'message_changed' ||
-            message.subtype === 'thread_broadcast'
-        ) {
+        if (!('channel' in message) || message.channel !== ALLOWED_CHANNEL_ID) return;{
             if ('text' in message && typeof message.text === 'string') {
                 const text = message.text.trim();
                 const isAllCaps = text.length > 0 && /[A-Z]/.test(text) && text === text.toUpperCase();
