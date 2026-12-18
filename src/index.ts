@@ -23,7 +23,7 @@ const app = new App({
         await say(`<@${event.user}> made me cry... he left :cryign:!`);
     });
 
-    app.message('jolly', async ({ message, say }) => {
+    app.message(/jolly/i, async ({ message, say }) => {
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
@@ -33,7 +33,7 @@ const app = new App({
             if ('user' in message && message.user === PAJI_USER_ID) {
                 await say(`You are my paji! :tbh_loveblush:`);
             } else {
-                await say(`My Paji is best! :blobby-heart:`);
+                await say(`My Paji is best! :blobby-heart::hehepepe:`);
             }
         }
     });
@@ -42,11 +42,11 @@ const app = new App({
         if ('user' in event && event.user === PAJI_USER_ID) {
             await say(`hi cutie paji :smirky:!`);
         } else {
-            await say(`Talk to paji, not me && Make him JOLLY :jolly:! :doge-gun:`);
+            await say(`Talk to paji, not me :doge-gun:`);
         }
     })
 
-    app.message('jolly', async ({ message, say }) => {
+    app.message(/jolly/i, async ({ message, say }) => {
         if (
             message.subtype === undefined ||
             message.subtype === 'bot_message' ||
@@ -59,6 +59,26 @@ const app = new App({
                 await say(`LETS MAKE PAJI JOLLY :neocat_hug_haj_heart:`);
             }
         }
-    });    
+    });  
+    
+    app.message('', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'message_changed' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            if ('text' in message && typeof message.text === 'string') {
+                const text = message.text.trim();
+                const isAllCaps = text.length > 0 && /[A-Z]/.test(text) && text === text.toUpperCase();
+
+                if (isAllCaps && 'user' in message && message.user === PAJI_USER_ID) {
+                    await say(`STOP SHOUTING :angerydog:`);
+                } else if (isAllCaps) {
+                    await say(`u can should master! :blobby-heart:`);
+                }
+            }
+        }
+    });
 
     export default { fetch: receiver.fetch };
