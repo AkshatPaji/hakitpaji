@@ -4,6 +4,16 @@
 
 well my sloack bot made during advent event, yayyy. it tracks events like member joining and leaving then a few special easter eggs.
 
+## Features
+
+- welcome message
+- Leaving message
+- special message when saying paji/jolly **
+- reaction for saying yay and happy
+- mention message **
+
+  ##### ** different response if i do it and if someone else does it
+
 ## Why?
 
 because it says i m the best
