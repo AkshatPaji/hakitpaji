@@ -46,6 +46,4 @@ const app = new App({
         }
     })
 
-    
-
     export default { fetch: receiver.fetch };
