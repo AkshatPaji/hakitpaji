@@ -4,6 +4,8 @@ import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
 
+const PAJI_USER_ID = "U0A1P150L3V";
+
 const receiver = new VercelReceiver();
 
 const app = new App({
@@ -28,7 +30,7 @@ const app = new App({
             message.subtype === 'message_changed' ||
             message.subtype === 'thread_broadcast'
         ) {
-            if ('user' in message && message.user === 'U0A1P150L3V') {
+            if ('user' in message && message.user === PAJI_USER_ID) {
                 await say(`You are my paji! :tbh_loveblush:`);
             } else {
                 await say(`My Paji is best! :blobby-heart:`);
@@ -37,7 +39,7 @@ const app = new App({
     });
 
     app.event('app_mention', async ({ event, say }) => {
-        if ('user' in event && event.user === 'U0A1P150L3V') {
+        if ('user' in event && event.user === PAJI_USER_ID) {
             await say(`you are so jolly arent you :woooo:`);
         } else {
             await say(`Talk to paji, not me! :doge-gun:`);
